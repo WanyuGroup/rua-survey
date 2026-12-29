@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="How robot-use agents learn from observations, commands and execution feedback. An illustrated overview and reading list."><title>Training Robot-Use Agents: A Survey</title><link rel="stylesheet" href="style.css"></head><body id="top">
+<header><a class="group" href="https://github.com/WanyuGroup" target="_blank" rel="noopener noreferrer" aria-label="WanyuGroup on GitHub (opens in a new tab)" title="WanyuGroup on GitHub (opens in a new tab)"><img src="wanyugroup.png" width="46" height="46" alt=""><span>WanyuGroup</span><img class="github" src="github.svg" width="18" height="18" alt=""></a><a href="#top" class="brand"><b>RUA</b> Training Survey</a><a href="zh.html" class="lang">中文</a></header>
+<main><h1>Training Robot-Use Agents: A Survey</h1><nav class="leadnav"><a href="#feedback">Execution feedback</a> <a href="#learning">Training signals</a> <a href="#reading">Papers and code</a></nav>
+<div class="hero"><div><h2>What does a robot learn when it misses a cup and succeeds on the next try?</h2>
+<p>A robot-use agent (RUA) can see an empty gripper, adjust its approach and try again. Seeing the mistake helps it decide what to do next. Which part of that experience should change its policy?</p>
+<p>Follow the two attempts through continual pre-training (CPT), supervised fine-tuning (SFT) and reinforcement learning (RL).</p></div>
+<figure><a href="model.svg"><img src="model.svg" alt="Training a robot-use agent through pre-training, multi-turn interaction, imitation and reinforcement learning."></a></figure>
+</div>
+<article>
+<section id="feedback"><h2>Who decided to try again?</h2>
+<p>Suppose the model issues three commands together. Approach the cup, close the gripper, then lift. A monitor detects an empty grasp and cancels the lift. The model proposed three actions. The arm executed two.</p>
+<figure><a href="interfaces.svg"><img src="interfaces.svg" alt="A model, a running program or a skill can decide to retry."></a></figure>
+<p>A new camera image might prompt a second model reply. The same recovery could also come from a branch in the original program or a retry inside a grasping skill. The final video looks similar. The training records differ.</p></section>
+<section id="learning"><h2>Which actions become training targets?</h2>
+<p>A failed command can stay in the history so that the model can interpret the next image. Whether that command also contributes to imitation loss depends on how the training example was built.</p>
+<figure><a href="retry.svg"><img src="retry.svg" alt="The cup stays on the table at first. A fresh observation guides a second grasp."></a></figure>
+<table><thead><tr><th scope="col">Method</th><th scope="col">Stage</th><th scope="col">Training signal</th></tr></thead><tbody>
+<tr><td><a href="https://arxiv.org/abs/2612.22941v1">SPAR</a></td><td>CPT</td><td>The model infers the motion between two views.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2612.28879v1">Native-RUA</a></td><td>SFT</td><td>The miss can stay in context while the correction becomes the target.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2612.13580v4">FlashRUA 7B</a></td><td>SFT</td><td>A queued command can count toward imitation loss even if a monitor cancels it.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2611.18562v2">PEAR</a></td><td>RL</td><td>The miss and the retry share an episode advantage.</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2610.40799v3">CaPtain</a></td><td>RL</td><td>A critic estimates the change in success probability after each request.</td></tr>
+</tbody></table><p class="sub">Each row highlights one training stage. The cup example illustrates the distinction.</p></section>
+<section id="reading"><h2>Papers and code</h2>
+<p>Browse by research question. Each entry links to a paper, project, technical report or repository. A single study can appear under several topics.</p>
+<nav class="topics"><a href="#training">Training</a> <a href="#deployment">Deployment</a> <a href="#experience">Experience and memory</a> <a href="#evaluation">Evaluation</a> <a href="#contrast">Related systems</a></nav>
+<div class="topic" id="training"><h3>Training<span>23 entries</span></h3><ul>
+<li><div><a href="https://arxiv.org/abs/2612.28879v1">Native-RUA</a><small>Native-RUA: Learning to Use Robots Beyond Action Policies</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2612.13580v4">FlashRUA · 7B</a><small>FlashRUA: Slow-Early, Fast-Late Robot-Use Agents via Amortized Action Queues, Quick Preemption, and Queue-Level RL</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2610.40799v3">CaPtain</a><small>CaPtain: Post-Training Open Robot-Use Agents with a Physics Critic</small></div><a href="https://github.com/waltstephen/CaPtain">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2612.18627v1">Lento 1.0</a><small>Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces</small></div><a href="https://github.com/RLinf/RPent/tree/2ffeb847beb4f9f55ace11f27e6005efa4e33c8f">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2612.06021v3">Fast-RUA</a><small>Fast-RUA: Post-Training a Real-Time Robot-Use Agent</small></div><a href="https://github.com/roboterax/Fast-RUA">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2612.21840v1">TurboRUA</a><small>Think Faster, Act Better: Scaling Down Tool-Free Robot-Use Agents</small></div><a href="https://github.com/Littleor/TurboRUA/blob/ad52e0e4eb92aebdc8c2e28c71e3942529e300df/examples/sft/README.md#L26-L30">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2612.02557v1">Neso</a><small>Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning</small></div><a href="https://github.com/molinx-ai/Neso">Code</a></li>
+<li><div><a href="https://openmoss.ai/OpenETA/">ETA0-27B / OpenETA</a><small>OpenETA / ETA0-27B: An Open-Weight Embodied Agentic Model for Physical Closed Loops</small></div><a href="https://github.com/OpenMOSS/OpenETA/blob/0c85066e330533c1c7d406e4c49282e18d78cad8/eta0/harness.py#L530-L549">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2611.18562v2">PEAR</a><small>Training Reasoning Models in Simulation to Natively Use Real Robots</small></div><a href="https://github.com/mit-han-lab/pear/tree/31fd1cf2052c6fc989579ee77c8046d47fc0a5eb">Code</a></li>
+<li><div><a href="https://xiyuanyang45.github.io/FlashRobo/paper/FlashRobo.pdf">FlashRobo</a><small>FlashRobo: Your VLM is a Robot Policy via Real-Time Reasoning</small></div><a href="https://github.com/xiyuanyang45/FlashRobo/tree/a49d1bcf43bcba869a949ce69043b6bf63616cfa">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2612.22941v1">SPAR</a><small>Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment</small></div><a href="https://github.com/manyuan97/spar">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2611.26196v1">EmbodyAgent</a><small>EmbodyAgent: Post-Training Embodied VLM Agents via Distillation, SFT, and RL</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2611.32016v1">RoboHarness-RL</a><small>RoboHarness-RL: Agentic Reinforcement Learning for VLM-Based Robot Manipulation</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2609.29389v1">Robo-Harness K1</a><small>Robo-Harness K1: Harnessing Robot-Use Agents via Perception Augmentation</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2610.28589v2">AgenticRoboRL</a><small>AgenticRoboRL: Bringing Coding-Agent Post-Training to Agentic Robotics</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2612.17172v1">PyRUA-Coder 1.0</a><small>PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent</small></div><a href="https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2610.01939v2">PyRUA-Lean · Coder v0.1</a><small>Fewer Tokens, Better Action: GPT-6 Astra Robot Agents with 14% Higher Success Rate but 65% Fewer Tokens</small></div><a href="https://github.com/DAGroup-PKU/PyRUA-Lean/tree/ffad6d439f926eea450e9e3d3b3a106438b141b1">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2610.35817v3">ZAP</a><small>Pretraining Knows What, Simulation Teaches How: Compositional Generalization for Agentic Robotics</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2612.15470v1">Phycoder / SPARK</a><small>Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2612.04415v1">InSync · RoboLab</a><small>InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2610.12832v1">EASG</a><small>VLMs are Native Action Models: Unleashing the Manipulation Capabilities of VLMs with Explicit Action-Space Grounding</small></div><a href="https://github.com/General-Robo/EASG/blob/1d0196e39db9103aafedd61842883d925b052dd3/libero-finetune/README.md">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2603.22435v2">CaP-X · CaP-RL</a><small>CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation</small></div><a href="https://github.com/capgym/cap-x/tree/53e9966d7a8e2fa7494676772bccc35280f5c0ed">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2611.31115v1">RUIBench · 4B</a><small>RUIBench: What Makes a Good Robot-Use Interface?</small></div></li>
+</ul></div>
+<div class="topic" id="deployment"><h3>Deployment<span>21 entries</span></h3><ul>
+<li><div><a href="https://arxiv.org/abs/2611.16009v1">JustRUA</a><small>JustRUA: A Controlled Study of GPT-6 Robot-Use Agents</small></div><a href="https://github.com/ZefanW/JustRUA">Code</a></li>
+<li><div><a href="https://arxiv.org/html/2609.10522v1">Show-Harness</a><small>Show-Harness: Just a VLM Agent Can Play Robots</small></div><a href="https://github.com/showlab/Show-Harness">Code</a></li>
+<li><div><a href="https://research.nvidia.com/labs/srl/projects/astranomy/">Astranomy · Agentic</a><small>Astranomy: An Empirical Study of GPT-6 Astra as a Native Robot Policy</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2609.22966v1">RoboDawn</a><small>Transferring the Intelligence of VLMs to Robotic Control (RoboDawn)</small></div><a href="https://github.com/Hugo-AGI/RoboDawn">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2609.24170v1">An Unexpected Robot Policy</a><small>An Unexpected Robot Policy: Early Evaluations of GPT-6 Astra on RoboDojo and Beyond</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2611.01560v1">uni-robot-agent</a><small>Democratizing Robot-Use Agents: A Unified Harness with Open Models</small></div><a href="https://github.com/Open-RUA/uni-robot-agent/tree/9d6a051e2045fa23ad863cfed49101e699d520de">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2611.01112v1">Auriga</a><small>Auriga Technical Report: A Task-Agnostic Agent Harness for Zero-Shot Embodied Manipulation</small></div><a href="https://github.com/lose4578/Auriga">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2612.14377v1">MobileRUA</a><small>MobileRUA: An Agent Framework for Household Mobile Manipulation</small></div><a href="https://github.com/kaname-madoka18/MobileRUA">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2610.14018v2">RoboHarness · Qu</a><small>RoboHarness: A Simple Harness Outperforms VLA and World Action Models</small></div><a href="https://github.com/BinceQu/RoboHarness">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2611.39655v1">EmbodiedBrain</a><small>EmbodiedBrain: 3D Visual Harness for Embodied Agents</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2603.22435v2">CaP-X · Agent0</a><small>CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation</small></div><a href="https://github.com/capgym/cap-x/tree/53e9966d7a8e2fa7494676772bccc35280f5c0ed">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2610.02459v1">OpenRUA</a><small>OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies</small></div></li>
+<li><div><a href="https://haoailab.com/blogs/ora/">ORA</a><small>ORA: Open Robot-Use Agents</small></div><a href="https://github.com/fast-rua/ORA">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2611.31201v1">Embo-Harness</a><small>Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness</small></div><a href="https://github.com/DravenALG/Embo-Harness/tree/d430c9e13fd2425b30535b6ebe0c129b4da83c4b">Code</a></li>
+<li><div><a href="https://research.nvidia.com/labs/srl/projects/astranomy/">Astranomy · Orchestrated</a><small>Astranomy: An Empirical Study of GPT-6 Astra as a Native Robot Policy</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2612.26902v1">StreamRUA</a><small>StreamRUA: Full-Duplex Streaming Robot-Use Agents</small></div></li>
+<li><div><a href="https://dagroup-pku.github.io/PyRUA-Lean/docs/papers/pyrua-duplex/">PyRUA-Duplex</a><small>PyRUA-Duplex: A Skydive-Style Full-Duplex &amp; Streaming RUA Harness for PyRUA-Coder 1.0</small></div><a href="https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Duplex">Code</a></li>
+<li><div><a href="https://github.com/HexaFuture/SkyRUA">SkyRUA · RoboDojo</a><small>SkyRUA: Turn a computer-use agent into a robot-use agent</small></div></li>
+<li><div><a href="https://github.com/XPolicyLab/XPolicyLab/tree/782bf0aa414b186a717f581bcb0d5b0ccc552908/policy/Q0_Preview">Q0-Preview</a><small>Repository</small></div></li>
+<li><div><a href="https://github.com/XPolicyLab/XPolicyLab/blob/7f0c90463d1c05df82ee8321a24f60102542f9a7/policy/PhysicalRSI/README.md">PhysicalRSI · XPolicyLab</a><small>PhysicalRSI</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2611.40428v1">RoboMATCH</a><small>RoboMATCH: Monitoring-Augmented Task and Control Hierarchy for Adaptive Multi-Timescale Coordination in Generalist Robot Manipulation</small></div></li>
+</ul></div>
+<div class="topic" id="experience"><h3>Experience and memory<span>20 entries</span></h3><ul>
+<li><div><a href="https://arxiv.org/abs/2612.20074v1">Self-Shot</a><small>Self-Shot In-Context Learning for Robot-Use Agents</small></div><a href="https://github.com/ai-nuts/self-shot-code/tree/9fb8d5c0774f4d2ed975f500fb3b044df3de8273">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2610.22471v2">SenseNova-RoboRSI</a><small>Has GPT-6-Astra Achieved Embodied Intelligence?</small></div><a href="https://github.com/OpenSenseNova/SenseNova-RoboRSI">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2607.08448v5">Harness VLA</a><small>Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents</small></div><a href="https://github.com/RLinf/RPent/tree/d29f438235c271d455d2479536f992d9e6050825">Code</a></li>
+<li><div><a href="https://github.com/RLinf/RPent/tree/d29f438235c271d455d2479536f992d9e6050825">RPent</a><small>RPent: Agentic Infrastructure for the Physical World</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2610.18874v1">ChunkAct</a><small>ChunkAct: Action Chunking for Agentic Robotics</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2607.18060v3">RoboHarness · Huang</a><small>RoboHarness: Memory-Driven Orchestration of Heterogeneous Robot Policies for Long-Horizon Planning</small></div><a href="https://github.com/markli1hoshipu/RoboHarness">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2609.39018v1">URAI</a><small>Make Code as Policy Great Again: Frontier Agents Write, Call, and Evolve Robot Tools</small></div><a href="https://github.com/HexaFuture/URAI/tree/cfc8a131f844f5a4dc3a9722476b81dae385371e">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2609.12541v3">Agent as Policy</a><small>Agent as Policy for Robotic Manipulation</small></div><a href="https://github.com/agent-as-policy-2026/agent-as-policy/blob/54dd96ed97c013950816bb674cbc38a68ec19b51/agp/README_interface_real.md#L10-L22">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2610.23479v4">HexaShell</a><small>HexaShell: A Universal Harness for Robot Coding Agents in Simulation and the Real World</small></div><a href="https://github.com/HexaFuture/HexaShell">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2610.18867v2">EmbodiedEvo</a><small>EmbodiedEvo: Self-Evolving Coding Agent For Physical Intelligence</small></div><a href="https://github.com/Einsia/EmbodiedEvo">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2611.34778v2">X-Harness</a><small>Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2607.00272v1">ASPIRE</a><small>ASPIRE: Agentic /Skills Discovery for Robotics</small></div><a href="https://github.com/NVlabs/ASPIRE/tree/fa00f0ef2bc1d91d594b9aa502c22133c9f538f7">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2610.22496v1">RAX</a><small>Scaling Online Exploration for Robot Agents</small></div><a href="https://github.com/robot-agent-exploration/rax/tree/db744f5950582c7c301f249192c0ed3c76517dd8">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2611.09892v4">AMP1 / AMP1+</a><small>On Agentic Manipulation Policies</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2610.08995v1">PhysEvo</a><small>PhysEvo: Astra Can Act, Let It</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2612.13193v1">Robota-RSI</a><small>Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2612.12448v1">Kinex</a><small>Kinex: One Self-Improving Agent for Every Robot</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2611.33739v1">RegHarness</a><small>RegHarness: Regulating What Code-as-Policy Agents Keep from Steps to Skills</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2612.05284v1">SnowBall</a><small>Robots Should Not Start Over</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2612.11024v1">R²SI · December paper</a><small>R²SI: Recursive Robot Self-Improvement for Generalizable Embodied Agents</small></div><a href="https://github.com/manifoldai-research/R2SI">Code</a></li>
+</ul></div>
+<div class="topic" id="evaluation"><h3>Evaluation<span>8 entries</span></h3><ul>
+<li><div><a href="https://arxiv.org/abs/2611.31115v1">RUIBench · interface study</a><small>RUIBench: What Makes a Good Robot-Use Interface?</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2612.10501v1">e²RUA</a><small>e2RUA: Evaluating and Evolving Vision-Language Robot-Use Agents</small></div></li>
+<li><div><a href="https://ruabench.github.io/">RUABench</a><small>RUABench: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents</small></div><a href="https://github.com/RLinf/RUABench/tree/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc">Code</a></li>
+<li><div><a href="https://arxiv.org/abs/2611.32233v1">RoboClock</a><small>RoboClock: A Unified Benchmark for Time-Aware Robotic Intelligence</small></div><a href="https://github.com/roboclockai/roboclock/tree/a6f49de91df59bfd51ddf803968d8dfaf1026a60">Code</a></li>
+<li><div><a href="https://robots-last-exam.com/">Robots’ Last Exam</a><small>Robots’ Last Exam (RLE)</small></div></li>
+<li><div><a href="https://www.midcentury.xyz/blog/robodeploy-0">RoboDeploy-0</a><small>RoboDeploy-0: How do frontier VLAs, WAMs and LLMs compare on real industrial and data center tasks?</small></div></li>
+<li><div><a href="https://github.com/robocurve/inspect-robots/tree/772019598e42ccc7921a043dee3a2ea2692020ea">Inspect Robots</a><small>Repository</small></div></li>
+<li><div><a href="https://agentic-intelligence-lab.org/CleanRUA/">CleanRUA</a><small>CleanRUA: Clean Implementations of Robot-Use Agents</small></div><a href="https://github.com/Agentic-Intelligence-Lab/CleanRUA/tree/e01cc3d0bafeff0be1f6797dd7aceb9777f17e0f">Code</a></li>
+</ul></div>
+<div class="topic" id="contrast"><h3>Related systems<span>8 entries</span></h3><ul>
+<li><div><a href="https://arxiv.org/abs/2612.15093v1">RoboLive</a><small>RoboLive: Real-Time Robot Manipulation with Vision Language Models through Latent Grounding</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2611.41846v2">Harness²</a><small>Harness²: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2606.19980v2">ENPIRE</a><small>ENPIRE: Agentic Robot Policy Self-Improvement in the Real World</small></div><a href="https://github.com/NVlabs/ENPIRE/tree/99ee90acf65b5b18957c8382ad580db999528be3">Code</a></li>
+<li><div><a href="https://feagine.com/blog/fi1">Fi-1-Preview</a><small>Blog</small></div></li>
+<li><div><a href="https://r2si.worldscape.io/report.pdf">WorldScape-R²SI · October report</a><small>R²SI: Recursive Robot Self-Improvement via a Bi-Level Agentic System with Agent–Model Co-Evolution</small></div></li>
+<li><div><a href="https://research.nvidia.com/labs/srl/projects/astranomy/">Astranomy · Direct</a><small>Astranomy: An Empirical Study of GPT-6 Astra as a Native Robot Policy</small></div></li>
+<li><div><a href="https://arxiv.org/html/2209.07753v4">Code as Policies</a><small>Paper</small></div></li>
+<li><div><a href="https://arxiv.org/abs/2610.12369v1">Embodied Turing Machines</a><small>Embodied Turing Machines: Stateful Code for Robot Recursive Self-Improvement</small></div></li>
+</ul></div>
+</section></article></main>
+<footer><span>Training Robot-Use Agents: A Survey</span><a href="#top">Back to top</a></footer></body></html>
